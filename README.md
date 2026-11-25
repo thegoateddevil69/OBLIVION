@@ -45,3 +45,5 @@ Import this project as a Next.js application in Vercel. Set these variables in t
 - NEXT_PUBLIC_FIREBASE_APP_ID
 
 Enable Email/Password in Firebase Authentication and add the deployment domain to the Firebase authorized domains. The root route serves the landing page, /account handles sign-in or sign-up, and /dashboard opens the existing workspace after sign-in.
+
+## DEVFORSURE 
