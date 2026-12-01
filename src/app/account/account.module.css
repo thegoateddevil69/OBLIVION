@@ -1,0 +1,12 @@
+.page { min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 15%,#3a2450,transparent 58%),radial-gradient(ellipse at 90% 100%,#382a1b,transparent 50%),#100e14;color:#faf5ff;color-scheme:dark }
+.card { width:min(100%,460px);padding:clamp(24px,5vw,46px);background:#19151f;border:1px solid #55475e;border-radius:20px;box-shadow:0 24px 80px #0005 }
+.brand {letter-spacing:.18em;font-size:.85rem;font-weight:750;color:#eac975}
+.card h1 {font-size:clamp(32px,6vw,48px);letter-spacing:-.055em;line-height:1.04;margin:42px 0 12px}
+.card p,.card small {color:#cfc3d7}
+.card form {display:grid;gap:8px;margin:28px 0}
+.card label {font-weight:600;margin-top:7px}
+.card input {background:#100e15;border:1px solid #74667d;border-radius:8px;padding:12px;width:100%;color:white}
+.password {position:relative}.password input {padding-right:68px}.password button {position:absolute;right:8px;top:0;height:100%;padding:0 8px;color:#e3c6fa}
+.submit {background:linear-gradient(110deg,#cb963a,#ffe1a0,#d4a447);color:#291c0e;font-weight:700;padding:12px;margin-top:14px;border-radius:8px}.submit:disabled{opacity:.7}
+.card p a {text-decoration:underline;color:#edd290}.card :focus-visible {outline:2px solid #e4aafc;outline-offset:3px}
+.google { width:100%;margin-top:24px;background:#fff;color:#242124;border:1px solid #d6d0dc;border-radius:8px;padding:12px;font-weight:600;cursor:pointer }.google:hover{background:#f5effa}.google:disabled{opacity:.7;cursor:wait}
