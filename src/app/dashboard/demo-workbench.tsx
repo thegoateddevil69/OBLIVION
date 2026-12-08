@@ -1,5 +1,7 @@
 "use client";
 
+import LocalChat from "./local-chat";
+import styles from "./workspace.module.css";
 import { useState } from "react";
 
 const samples = {
@@ -11,18 +13,22 @@ export default function DemoWorkbench() {
   const [mode, setMode] = useState<keyof typeof samples>("ChatBot");
   const [drafts, setDrafts] = useState({ ChatBot: samples.ChatBot.draft, "Explore Hub": samples["Explore Hub"].draft });
   return (
-    <section className="mt-8 rounded-2xl border border-purple-200/20 bg-[#201b29] p-6">
-      <div className="flex flex-wrap gap-3">
+    <section className={styles.bench}>
+      <div className={styles.modes} role="group" aria-label="Workspace mode">
         {(["ChatBot", "Explore Hub"] as const).map(item => (
           <button key={item} aria-pressed={mode === item} onClick={() => setMode(item)}
-            className="rounded-lg border border-purple-200/40 px-4 py-2 aria-pressed:bg-[#edca78] aria-pressed:text-[#261a0c]">
-            {item}
+            className={styles.mode}>
+            <span aria-hidden="true" className={styles.glyph}>{item === "ChatBot" ? "✳" : "◎"}</span>{item}
           </button>
         ))}
       </div>
-      <label className="mt-8 block text-xl font-semibold" htmlFor="draft">{samples[mode].label}</label>
-      <textarea id="draft" className="mt-3 min-h-52 w-full rounded-lg border border-purple-200/30 bg-[#131118] p-4 leading-7"
+      <div className={styles.editor} hidden={mode !== "ChatBot"}><LocalChat /></div>
+      <div className={styles.editor} hidden={mode !== "Explore Hub"}><label htmlFor="draft">{samples[mode].label}</label>
+      <textarea id="draft" className={styles.draft}
         value={drafts[mode]} onChange={event => setDrafts({ ...drafts, [mode]: event.target.value })} />
+      <p className={styles.note}>Demo draft · Edits reset when you leave or refresh.</p></div>
     </section>
   );
 }
+
+

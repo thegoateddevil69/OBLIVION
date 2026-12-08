@@ -1,21 +1,23 @@
 "use client";
 import AccountGate from "../account/account-gate";
+import styles from "./workspace.module.css";
 import DemoWorkbench from "./demo-workbench";
 
 export default function Dashboard() {
 
   return (<AccountGate>
-    <main className="min-h-screen bg-[#100f17] px-6 py-8 text-[#faf6ff]">
-      <div className="mx-auto max-w-4xl">
-        <header className="flex items-center justify-between border-b border-purple-200/20 pb-6">
+    <main className={styles.page}>
+      <div className={styles.wrap}>
+        <header className={styles.header}>
           <a className="font-bold tracking-widest" href="/">OBLIVION</a>
           <button onClick={async () => { const { auth } = await import("@/lib/firebase"); await auth.signOut(); location.replace("/"); }} className="rounded-lg border border-purple-200/40 px-4 py-2">Sign out</button>
         </header>
-        <h1 className="mt-14 text-4xl font-semibold tracking-tight">Your demo workspace</h1>
-        <p className="my-4 text-purple-100">Pick a starting point and edit the sample. Edits last until you leave or refresh this page.</p>
+        <div className={styles.hero}><div className={styles.ribbons} aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <i key={index} style={{ transform: `rotate(${-25 + index * 2}deg) translateY(${index * 2}px)` }} />)}</div><h1>Your workspace.</h1>
+        <p>Choose a mode and make the sample your own.</p></div>
         <DemoWorkbench />
       </div>
     </main></AccountGate>
   );
 }
+
 
