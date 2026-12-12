@@ -11,6 +11,7 @@ export async function POST(request: Request) {
   const messages = body?.messages;
   if (!Array.isArray(messages) || !messages.length || messages.length > 21 ||
       messages.some(m => !m || !["user", "assistant"].includes(m.role) ||
+        (m.images !== undefined && (!Array.isArray(m.images) || m.images.length > 12 || m.images.some((image: unknown) => typeof image !== "string" || image.length > 1600000))) ||
         typeof m.content !== "string" || !m.content.trim() || m.content.length > 16000) ||
       messages.at(-1).role !== "user") {
     return Response.json({ error: "Please send a shorter chat message." }, { status: 400 });
@@ -20,13 +21,15 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(240000)]),
-      body: JSON.stringify({ model, messages: messages.map(({role, content}) => ({role, content})), stream: false, think: false, options: { num_predict: 768 } }),
+      body: JSON.stringify({ model, messages: messages.map(({role, content, images}) => ({role, content, images})), stream: false, think: false, options: { num_predict: 768 } }),
     });
     if (!result.ok) throw new Error("Ollama request failed");
     const reply = (await result.json()).message?.content;
     if (typeof reply !== "string" || !reply.trim()) throw new Error("Empty reply");
     return Response.json({ reply });
   } catch {
-    return Response.json({ error: "Ollama could not finish the reply. Check that Ollama is running and try again." }, { status: 503 });
+    return Response.json({ error: "The chat service could not finish the reply. Please try again." }, { status: 503 });
   }
 }
+
+

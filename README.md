@@ -47,3 +47,12 @@ Import this project as a Next.js application in Vercel. Set these variables in t
 Enable Email/Password in Firebase Authentication and add the deployment domain to the Firebase authorized domains. The root route serves the landing page, /account handles sign-in or sign-up, and /dashboard opens the existing workspace after sign-in.
 
 ## DEVFORSURE 
+
+### Local chat attachments
+
+Text files are read in the browser. Images, Word documents (.docx), and audio/video clips are processed on the local Next.js server. Set up its Python environment after installing npm dependencies:
+
+    python -m venv node_modules/.media-python
+    node_modules/.media-python/Scripts/python.exe -m pip install -r scripts/media-requirements.txt
+
+On macOS/Linux use bin/python in place of Scripts/python.exe. Alternatively set OBLIVION_MEDIA_PYTHON to an environment with those dependencies installed. The first transcription downloads the multilingual Whisper tiny model into the project cache. Clips can be up to three minutes and 25 MB. Video analysis uses three sampled frames and a speech transcript.
