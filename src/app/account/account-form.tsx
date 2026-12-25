@@ -41,6 +41,7 @@ export default function AccountForm({ signUp }: { signUp: boolean }) {
       setBusy(false);
     }
   }
+  
   return <main className={styles.page}>
     <section className={styles.card}>
       <a href="/" className={styles.brand}>OBLIVION</a>
